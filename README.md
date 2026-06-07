@@ -1,12 +1,12 @@
 # LAB 16 — HTTPS Inspection & SSL Pinning Bypass
 
-## ⚠️ Ethical Warning
+## Ethical Warning
 
 **This lab should only be applied within a legal framework** (devices/apps you own or authorized audit). SSL pinning bypass is used to analyze the network security of an application, not to compromise production systems.
 
 ---
 
-## 📋 Lab Objectives
+## Lab Objectives
 
 - Install and use **Objection** (Frida wrapper) to disable SSL pinning on an Android app
 - Set up a proxy (Burp Suite or mitmproxy) and install a CA certificate on the device
@@ -15,7 +15,7 @@
 
 ---
 
-## 📦 Prerequisites
+## Prerequisites
 
 - **PC Setup**: Windows (PowerShell) or macOS/Linux with Python 3.8+ and pip
 - **Android Tools**: ADB (Android Platform Tools) - [Download](https://developer.android.com/tools/releases/platform-tools)
@@ -64,7 +64,7 @@ python -c "import frida; print(frida.__version__)"
 
 ---
 
-## 📱 Step 2 — Prepare Device & Start Frida-Server
+## Step 2 — Prepare Device & Start Frida-Server
 
 ### Enable USB Debugging & Connect Device
 
@@ -103,11 +103,11 @@ adb forward tcp:27043 tcp:27043
 frida-ps -Uai
 ```
 
-**⚠️ Critical**: Frida version on PC must **exactly match** the frida-server version on device.
+** Critical**: Frida version on PC must **exactly match** the frida-server version on device.
 
 ---
 
-## 🔐 Step 3 — Configure Proxy & Install CA Certificate
+##  Step 3 — Configure Proxy & Install CA Certificate
 
 ### Launch Proxy
 
@@ -139,7 +139,7 @@ Open browser on device and visit an HTTPS site. The proxy should capture the req
 
 ---
 
-## 🚀 Step 4 — Launch App with Objection & Disable SSL Pinning
+##  Step 4 — Launch App with Objection & Disable SSL Pinning
 
 ### Identify Target Package
 
@@ -178,7 +178,7 @@ android hooking search classes trust
 
 ---
 
-## ✅ Step 5 — Validation
+##  Step 5 — Validation
 
 ### Generate Traffic
 
@@ -199,7 +199,7 @@ Use app features (login, API requests, navigation) to generate HTTPS traffic
 
 ---
 
-## 🐛 Troubleshooting (FAQ)
+##  Troubleshooting (FAQ)
 
 ### "Unable to connect to remote frida-server"
 
@@ -239,36 +239,3 @@ adb forward tcp:27043 tcp:27043
 - Use `android hooking search classes pin` and `trust` to find candidates
 - Adapt based on Objection's suggestions
 
----
-
-## 💡 Best Practices
-
-✓ Start with **spawn** mode for early patching; switch to attach if unstable  
-✓ One `--startup-command` at a time to isolate issues  
-✓ Minimize verbose logging (some apps detect IO patterns)  
-✓ Clean up after testing: stop frida-server and remove CA certificate  
-
----
-
-## 📋 Quick Checklist
-
-- [ ] Objection, Frida, and frida-server installed & versions aligned
-- [ ] Proxy running and CA certificate installed on device
-- [ ] Objection launched (spawn or attach) with `android sslpinning disable` executed
-- [ ] HTTPS traffic from app visible in proxy
-- [ ] Blocking points addressed (Cronet/native → native Frida scripts if needed)
-
----
-
-## 🔗 References
-
-- [Frida Documentation](https://frida.re/)
-- [Objection GitHub](https://github.com/sensepost/objection)
-- [Burp Suite Certificate](https://support.portswigger.net/customer/portal/articles/1841102-Installing%20Burp's%20CA%20certificate%20in%20Firefox)
-- [mitmproxy Installation](https://mitmproxy.org/docs/overview-installation/)
-
----
-
-**Lab Repository**: [LAB16-HTTPS-Inspection](https://github.com/eamalea/LAB16-HTTPS-Inspection)
-
-*Documentation created for educational and authorized security testing purposes only.*
